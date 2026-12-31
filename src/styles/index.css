@@ -294,12 +294,41 @@ html.lenis body {
   max-width: 12ch;
 }
 
+.hero-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.45rem, 1.2vh, 0.85rem);
+  width: 100%;
+}
+
+.hero-logo-heading {
+  margin: 0;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-logo {
+  display: block;
+  width: clamp(230px, 46vw, 440px);
+  max-height: 28svh;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 26px rgba(157, 123, 255, 0.42))
+    drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .hero-subtitle {
   font-size: clamp(0.95rem, 1.6vw, 1.14rem);
   font-weight: 300;
   color: var(--text-secondary);
   max-width: 48ch;
   line-height: 1.5;
+  margin: 0 auto;
 }
 
 .hero-media-wrap {
@@ -633,7 +662,93 @@ html.lenis body {
   );
 }
 
-/* Minimal Editorial Outro (no buttons, no links) */
+/* FAQ Accordion Section */
+.faq-section {
+  max-width: 860px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2vw, 1.15rem);
+}
+
+.faq-item {
+  border-radius: var(--radius-md);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.faq-item--open {
+  border-color: rgba(94, 242, 255, 0.28);
+  border-top-color: rgba(255, 79, 216, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(157, 123, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.faq-trigger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 2.8vw, 1.55rem) clamp(1.25rem, 3vw, 1.8rem);
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 2vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-trigger:focus-visible {
+  outline: 1px solid rgba(94, 242, 255, 0.6);
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+.faq-question {
+  flex: 1;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--cyan);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.faq-answer-wrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 0 clamp(1.25rem, 3vw, 1.8rem) clamp(1.25rem, 2.8vw, 1.65rem);
+  font-size: clamp(0.94rem, 1.45vw, 1.05rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+/* Minimal Editorial Outro */
 .outro-section {
   position: relative;
   min-height: 62svh;

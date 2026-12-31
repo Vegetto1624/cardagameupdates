@@ -1,5 +1,5 @@
 /**
- * DATA FILE — Aggiorna facilmente qui testi, date, immagini, GIF e video!
+ * DATA FILE — Aggiorna facilmente qui testi, immagini, GIF, video e FAQ!
  *
  * Tipi di media supportati per ogni blocco:
  *   - type: 'image' -> .png / .jpg / .webp
@@ -11,8 +11,8 @@
  */
 
 export const HERO_DATA = {
-  badge: 'Devlog · v0.4',
-  title: 'CARDA',
+  logo: '/media/logo.png',
+  logoAlt: 'Death Battles Card Game',
   subtitle:
     'Un diario visivo di come prende forma il progetto. Nuove carte, luci, animazioni e prototipi — un aggiornamento alla volta.',
   media: {
@@ -24,8 +24,6 @@ export const HERO_DATA = {
 };
 
 export const PINNED_SHOWCASE = {
-  badge: 'In evidenza',
-  accent: 'cyan',
   media: {
     type: 'image',
     src: '/media/update-lighting.jpg',
@@ -52,9 +50,6 @@ export const UPDATES = [
   {
     id: 'update-01',
     layout: 'split-left',
-    version: 'Update 01',
-    date: 'Dicembre 2026',
-    accent: 'magenta',
     title: 'L’arena prende profondità.',
     description:
       'Abbiamo ripensato lo spazio di gioco riducendo gli elementi superflui: una griglia prospettica minimale, riflessi morbidi sul piano scuro e un’atmosfera più calma e immersiva.',
@@ -69,9 +64,6 @@ export const UPDATES = [
   {
     id: 'update-02',
     layout: 'split-right',
-    version: 'Update 02',
-    date: 'Dicembre 2026',
-    accent: 'violet',
     title: 'Il mazzo e la sensazione al tatto.',
     description:
       'Nuovo design del dorso e dello spessore delle carte. Ogni livello di vetro aggiunge un bordo olografico discreto che reagisce alla luce quando il mazzo viene pescato.',
@@ -86,9 +78,6 @@ export const UPDATES = [
   {
     id: 'update-03',
     layout: 'wide',
-    version: 'Update 03',
-    date: 'Prossima clip · Video',
-    accent: 'cyan',
     title: 'Animazioni di pescata e combo.',
     description:
       'Questo spazio è già pronto per ospitare una clip video MP4/WebM o una GIF del gameplay. Basta caricare il file in public/media/ e indicarlo in src/data/updates.js.',
@@ -106,9 +95,6 @@ export const UPDATES = [
   {
     id: 'update-04',
     layout: 'gallery',
-    version: 'Update 04',
-    date: 'Archivio visivo',
-    accent: 'magenta',
     title: 'Frammenti e test in corso.',
     description:
       'Una raccolta parallela di immagini, GIF e prove di movimento man mano che i dettagli prendono forma.',
@@ -141,8 +127,26 @@ export const UPDATES = [
   },
 ];
 
+export const FAQ_DATA = [
+  {
+    question: 'È possibile aggiungere i personaggi che mi piacciono?',
+    answer:
+      'Ogni personaggio che possiede un potere/abilità/capacità unica è il benvenuto. Non è necessario che siano forti, ma devono avere un senso.',
+  },
+  {
+    question: 'In che modo posso guadagnare punti da spendere per le carte?',
+    answer:
+      'La valuta di gioco si ottiene principalmente attraverso le partite classificate, ma anche attraverso le attività del nostro gruppo telegram: giocando ai minigiochi, creando schede dei personaggi, invitando i vostri amici e iniziando discussioni interessanti',
+  },
+  {
+    question: 'Domanda seria: come fate con il copyright?',
+    answer:
+      "Per quanto un disclaimer nella homepage e l'appello al fair use possano aiutare, le nostre vere armi sono due: il progetto è senza scopo di lucro, quindi il gioco verrà mantenuto totalmente gratuito, e non sarà distribuito pubblicamente, quindi mantenuto accessibile solo ai nostri amici e ai membri del nostro gruppo!",
+  },
+];
+
 export const OUTRO_DATA = {
   title: 'In continuo divenire.',
   text: 'Ogni nuovo traguardo verrà aggiunto qui sotto forma di immagini, gif, video e brevi note. Torna quando vuoi per vedere come evolve il progetto.',
-  meta: 'CARDA · Updates Log',
+  meta: 'Death Battles Card Game',
 };

@@ -6,8 +6,9 @@ import ScrollProgress from './components/ScrollProgress.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import PinnedShowcase from './components/PinnedShowcase.jsx';
 import UpdateChapter from './components/UpdateChapter.jsx';
+import FaqSection from './components/FaqSection.jsx';
 import OutroSection from './components/OutroSection.jsx';
-import { HERO_DATA, PINNED_SHOWCASE, UPDATES, OUTRO_DATA } from './data/updates.js';
+import { HERO_DATA, PINNED_SHOWCASE, UPDATES, FAQ_DATA, OUTRO_DATA } from './data/updates.js';
 
 export default function App() {
   useEffect(() => {
@@ -50,6 +51,9 @@ export default function App() {
             <UpdateChapter update={update} />
           </div>
         ))}
+
+        <div className="chapter-divider" aria-hidden="true" />
+        <FaqSection items={FAQ_DATA} />
 
         <div className="chapter-divider" aria-hidden="true" />
         <OutroSection data={OUTRO_DATA} />

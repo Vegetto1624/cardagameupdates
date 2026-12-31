@@ -28,24 +28,11 @@ function ParallaxMediaCard({ media, className = '' }) {
   );
 }
 
-function ChapterMeta({ version, date, accent }) {
-  return (
-    <div className="section-meta">
-      <span className="glass-pill">
-        <span className={`glass-pill__dot glass-pill__dot--${accent || 'cyan'}`} />
-        {version}
-      </span>
-      {date && <span className="section-date">{date}</span>}
-    </div>
-  );
-}
-
 export default function UpdateChapter({ update }) {
   if (update.layout === 'wide') {
     return (
       <section className="story-section">
         <TextReveal className="wide-header">
-          <ChapterMeta version={update.version} date={update.date} accent={update.accent} />
           <h2 className="section-title gradient-text">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
         </TextReveal>
@@ -59,7 +46,6 @@ export default function UpdateChapter({ update }) {
     return (
       <section className="story-section">
         <TextReveal className="wide-header">
-          <ChapterMeta version={update.version} date={update.date} accent={update.accent} />
           <h2 className="section-title">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
         </TextReveal>
@@ -94,7 +80,6 @@ export default function UpdateChapter({ update }) {
         <ParallaxMediaCard media={update.media} className="split-media" />
 
         <TextReveal delay={0.08} className="glass-card split-text">
-          <ChapterMeta version={update.version} date={update.date} accent={update.accent} />
           <h2 className="section-title">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
         </TextReveal>

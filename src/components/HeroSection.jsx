@@ -29,22 +29,19 @@ export default function HeroSection({ data }) {
             initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-center-col"
+            className="hero-heading-group"
           >
-            <div style={{ marginBottom: '1rem' }}>
-              <span className="glass-pill">
-                <span className="glass-pill__dot" />
-                {data.badge}
-              </span>
-            </div>
-
-            <h1 className="hero-title gradient-text" style={{ margin: '0 auto' }}>
-              {data.title}
+            <h1 className="hero-logo-heading">
+              <img
+                src={data.logo}
+                alt={data.logoAlt}
+                className="hero-logo"
+                loading="eager"
+                decoding="async"
+              />
             </h1>
 
-            <p className="hero-subtitle" style={{ margin: '1.1rem auto 0' }}>
-              {data.subtitle}
-            </p>
+            <p className="hero-subtitle">{data.subtitle}</p>
           </motion.div>
 
           <motion.div

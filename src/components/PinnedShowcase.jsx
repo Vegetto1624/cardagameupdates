@@ -34,13 +34,6 @@ export default function PinnedShowcase({ data }) {
     <section ref={trackRef} className="pinned-track">
       <div className="pinned-sticky">
         <div className="pinned-stage">
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <span className="glass-pill">
-              <span className={`glass-pill__dot glass-pill__dot--${data.accent || 'cyan'}`} />
-              {data.badge}
-            </span>
-          </div>
-
           <motion.div
             className="pinned-media glass-card"
             style={{
