@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import TextReveal from './TextReveal.jsx';
+import { EditButton } from './AdminControls.jsx';
 
 export default function FaqSection({ items }) {
   const [openIndex, setOpenIndex] = useState(null);
@@ -15,6 +16,9 @@ export default function FaqSection({ items }) {
         <h2 id="faq-heading" className="section-title gradient-text">
           FAQ
         </h2>
+        <div className="admin-edit-row">
+          <EditButton target={{ type: 'faq' }} label="Modifica FAQ" />
+        </div>
       </TextReveal>
 
       <div className="faq-list">

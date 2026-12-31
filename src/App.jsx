@@ -8,16 +8,12 @@ import PinnedShowcase from './components/PinnedShowcase.jsx';
 import UpdateChapter from './components/UpdateChapter.jsx';
 import FaqSection from './components/FaqSection.jsx';
 import OutroSection from './components/OutroSection.jsx';
-import {
-  HERO_DATA,
-  TIMELINE_DATA,
-  PINNED_SHOWCASE,
-  UPDATES,
-  FAQ_DATA,
-  OUTRO_DATA,
-} from './data/updates.js';
+import AdminControls from './components/AdminControls.jsx';
+import { SiteContentProvider, useSiteContent } from './context/SiteContentContext.jsx';
 
-export default function App() {
+function PageContent() {
+  const { content } = useSiteContent();
+
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
@@ -46,13 +42,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AmbientBackdrop />
       <ScrollProgress />
+      <AdminControls />
 
       <main className="page-shell">
-        <HeroSection data={HERO_DATA} timeline={TIMELINE_DATA} />
+        <HeroSection data={content.hero} timeline={content.timeline} />
 
-        <PinnedShowcase data={PINNED_SHOWCASE} />
+        <PinnedShowcase data={content.pinned} />
 
-        {UPDATES.map((update, index) => (
+        {content.updates.map((update, index) => (
           <div key={update.id}>
             {index > 0 && <div className="chapter-divider" aria-hidden="true" />}
             <UpdateChapter update={update} />
@@ -60,11 +57,19 @@ export default function App() {
         ))}
 
         <div className="chapter-divider" aria-hidden="true" />
-        <FaqSection items={FAQ_DATA} />
+        <FaqSection items={content.faq} />
 
         <div className="chapter-divider" aria-hidden="true" />
-        <OutroSection data={OUTRO_DATA} />
+        <OutroSection data={content.outro} />
       </main>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteContentProvider>
+      <PageContent />
+    </SiteContentProvider>
   );
 }

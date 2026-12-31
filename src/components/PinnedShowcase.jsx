@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import MediaFrame from './MediaFrame.jsx';
+import { EditButton } from './AdminControls.jsx';
 
 export default function PinnedShowcase({ data }) {
   const trackRef = useRef(null);
@@ -34,6 +35,9 @@ export default function PinnedShowcase({ data }) {
     <section ref={trackRef} className="pinned-track">
       <div className="pinned-sticky">
         <div className="pinned-stage">
+          <div className="admin-edit-row">
+            <EditButton target={{ type: 'pinned' }} label="Modifica sezione" />
+          </div>
           <motion.div
             className="pinned-media glass-card"
             style={{

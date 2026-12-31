@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import MediaFrame from './MediaFrame.jsx';
 import TextReveal from './TextReveal.jsx';
 import VideoCarousel from './VideoCarousel.jsx';
+import { EditButton } from './AdminControls.jsx';
 
 function ParallaxMediaCard({ media, className = '' }) {
   const ref = useRef(null);
@@ -36,6 +37,9 @@ export default function UpdateChapter({ update }) {
         <TextReveal className="wide-header">
           <h2 className="section-title gradient-text">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
+          <div className="admin-edit-row">
+            <EditButton target={{ type: 'update', id: update.id }} label="Modifica video / testi" />
+          </div>
         </TextReveal>
 
         <VideoCarousel slides={update.slides} />
@@ -49,6 +53,9 @@ export default function UpdateChapter({ update }) {
         <TextReveal className="wide-header">
           <h2 className="section-title gradient-text">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
+          <div className="admin-edit-row">
+            <EditButton target={{ type: 'update', id: update.id }} label="Modifica sezione" />
+          </div>
         </TextReveal>
 
         <ParallaxMediaCard media={update.media} className="wide-media" />
@@ -62,6 +69,9 @@ export default function UpdateChapter({ update }) {
         <TextReveal className="wide-header">
           <h2 className="section-title">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
+          <div className="admin-edit-row">
+            <EditButton target={{ type: 'update', id: update.id }} label="Modifica galleria" />
+          </div>
         </TextReveal>
 
         <div className="gallery-grid">
@@ -96,6 +106,9 @@ export default function UpdateChapter({ update }) {
         <TextReveal delay={0.08} className="glass-card split-text">
           <h2 className="section-title">{update.title}</h2>
           <p className="section-copy">{update.description}</p>
+          <div className="admin-edit-row admin-edit-row--start">
+            <EditButton target={{ type: 'update', id: update.id }} label="Modifica sezione" />
+          </div>
         </TextReveal>
       </div>
     </section>

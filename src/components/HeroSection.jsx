@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import TimelineStrip from './TimelineStrip.jsx';
+import { EditButton } from './AdminControls.jsx';
 
 export default function HeroSection({ data, timeline }) {
   const trackRef = useRef(null);
@@ -39,6 +40,10 @@ export default function HeroSection({ data, timeline }) {
             </h1>
 
             <p className="hero-subtitle">{data.subtitle}</p>
+            <div className="admin-edit-row">
+              <EditButton target={{ type: 'hero' }} label="Modifica logo / testo" />
+              <EditButton target={{ type: 'timeline' }} label="Modifica timeline" />
+            </div>
           </motion.div>
 
           <motion.div
