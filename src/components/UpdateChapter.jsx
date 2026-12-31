@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import MediaFrame from './MediaFrame.jsx';
 import TextReveal from './TextReveal.jsx';
+import VideoCarousel from './VideoCarousel.jsx';
 
 function ParallaxMediaCard({ media, className = '' }) {
   const ref = useRef(null);
@@ -29,6 +30,19 @@ function ParallaxMediaCard({ media, className = '' }) {
 }
 
 export default function UpdateChapter({ update }) {
+  if (update.layout === 'video-carousel') {
+    return (
+      <section className="story-section video-carousel-section">
+        <TextReveal className="wide-header">
+          <h2 className="section-title gradient-text">{update.title}</h2>
+          <p className="section-copy">{update.description}</p>
+        </TextReveal>
+
+        <VideoCarousel slides={update.slides} />
+      </section>
+    );
+  }
+
   if (update.layout === 'wide') {
     return (
       <section className="story-section">

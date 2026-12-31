@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import MediaFrame from './MediaFrame.jsx';
+import TimelineStrip from './TimelineStrip.jsx';
 
-export default function HeroSection({ data }) {
+export default function HeroSection({ data, timeline }) {
   const trackRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -10,14 +10,11 @@ export default function HeroSection({ data }) {
   });
 
   // Apple-style scrubbed hero motion
-  const titleScale = useTransform(scrollYProgress, [0, 0.55], [1, 0.88]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.48], [1, 0]);
-  const titleY = useTransform(scrollYProgress, [0, 0.55], [0, -48]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.6], [1, 0.9]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0.15]);
+  const titleY = useTransform(scrollYProgress, [0, 0.6], [0, -34]);
 
-  const mediaScale = useTransform(scrollYProgress, [0, 0.55, 1], [0.92, 1.03, 1.08]);
-  const mediaY = useTransform(scrollYProgress, [0, 0.6], [14, -22]);
-  const mediaOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [0.94, 1, 0.35]);
-
+  const timelineOpacity = useTransform(scrollYProgress, [0, 0.78, 1], [1, 1, 0.35]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
   return (
@@ -45,13 +42,13 @@ export default function HeroSection({ data }) {
           </motion.div>
 
           <motion.div
-            className="hero-media-wrap glass-card"
-            style={{ scale: mediaScale, y: mediaY, opacity: mediaOpacity }}
-            initial={{ opacity: 0, y: 40, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 0.92 }}
-            transition={{ duration: 1.15, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="hero-timeline-wrap"
+            style={{ opacity: timelineOpacity }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.05, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
           >
-            <MediaFrame media={{ ...data.media, priority: true }} className="hero-media-inner" />
+            <TimelineStrip items={timeline} />
           </motion.div>
         </div>
 
